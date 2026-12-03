@@ -108,7 +108,7 @@ def main():
     if "outdated" in text:  # what an old Claude Code says about a flag it doesn't know
         sys.stderr.write("error: unknown option '--permission-prompts'\n")
         sys.exit(1)
-    if "plain" in text:  # an error printed as plain text where the JSON events go
+    if "plain" in text.split():  # an error printed as plain text where the JSON events go ("Explain" doesn't count)
         print("Error: plain trouble")
         sys.exit(1)
 
