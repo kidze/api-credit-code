@@ -215,6 +215,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .theme-btn:hover { color: var(--text); }
 .theme-btn .ico { width: 16px; height: 16px; }
+.credits-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.credits-link:hover { color: var(--text); text-decoration: underline; }
+.credits-link .ico { width: 16px; height: 16px; }
+.list-hint { padding: 8px 10px; font-size: 13px; color: var(--text-2); }
 .quit-btn {
   padding: 3px 10px;
   border: 1px solid var(--line-strong);

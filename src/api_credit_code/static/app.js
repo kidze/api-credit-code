@@ -44,6 +44,7 @@
     x: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
     chev: svg('<path d="m9 6 6 6-6 6"/>', "ico chev"),
     monitor: svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
+    external: svg('<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/>'),
     sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
     moon: svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
     shield: svg('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/>'),
@@ -79,7 +80,7 @@
 
   const $ = (id) => document.getElementById(id);
   const el = {
-    app: $("app"), main: $("main"), chats: $("chats"), spent: $("spent"), newChat: $("newChat"),
+    app: $("app"), main: $("main"), chats: $("chats"), creditsLink: $("creditsLink"), newChat: $("newChat"),
     sideOpen: $("sideOpen"), sideClose: $("sideClose"), scrim: $("scrim"), themeBtn: $("themeBtn"), quitBtn: $("quitBtn"),
     title: $("chatTitle"), keyPill: $("keyPill"), keyText: $("keyText"),
     model: $("model"), effort: $("effort"), budget: $("budget"), mode: $("mode"), folder: $("folder"), folderPill: $("folderPill"),
@@ -519,8 +520,7 @@
       item.addEventListener("keydown", (e) => e.key === "Enter" && openChat(c.id));
       el.chats.append(item);
     }
-    const total = list.reduce((a, c) => a + (c.cost || 0), 0);
-    el.spent.textContent = list.length ? `Spent in these chats: ${fmtCost(total)}` : "Your chats will be listed here.";
+    if (!list.length) el.chats.append(node("div", "list-hint", "Your chats will be listed here."));
   }
 
   function renderChat() {
@@ -1207,6 +1207,7 @@
 
   // static icons and buttons
   $("plusIcon").append(iconNode("plus"));
+  el.creditsLink.prepend(iconNode("external"));
   el.attach.append(iconNode("plus"));
   el.sideOpen.append(iconNode("panel"));
   el.sideClose.append(iconNode("panel"));
