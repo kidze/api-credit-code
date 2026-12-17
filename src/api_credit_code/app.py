@@ -271,6 +271,9 @@ def result_problem(ev, bot):
                 'Raise Max $ and say "continue".')
     if "turns" in s:
         return 'Stopped: the answer hit Claude Code\'s turn limit. Say "continue" to go on.'
+    if "invalid api key" in (ev.get("text") or "").lower():  # Claude Code: "Invalid API key · Fix external API key"
+        return ("Your API key doesn't work any more: it expired or was deleted. Make a new one in the Console, "
+                "then click the key button at the top right and paste it.")
     return ev.get("text") or f"Claude Code reported an error ({s or 'unknown'})."
 
 

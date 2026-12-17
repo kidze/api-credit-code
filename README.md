@@ -60,7 +60,10 @@ curl -fsSL https://raw.githubusercontent.com/kidze/api-credit-code/main/install.
 
    <img src="docs/claim-credits.png" width="520" alt="claude.ai Settings, Billing: the API credits section, linked to a Console organization, with the monthly credit highlighted">
 
-2. **Make an API key** in the Console organization that gets them: [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) → Create key → pick the Default workspace.
+2. **Make an API key** in the Console organization that gets them: [platform.claude.com/keys/api-keys](https://platform.claude.com/keys/api-keys) → **Create key**.
+   - If the Console asks *"Where does your code run?"*, pick **Somewhere else**. The other three sign in without a key, for programs you write yourself; API Credit Code needs a key.
+   - **Scope:** the Default workspace, not the whole organization.
+   - **Expiration:** **Never** means you won't have to make another one; a date is safer if the key ever leaks. When a key runs out, the app tells you, and you [paste a new one](#faq).
 3. **Open API Credit Code** and paste the key. That's it.
 
 See what's left any time: [platform.claude.com/settings/billing](https://platform.claude.com/settings/billing).
@@ -112,6 +115,8 @@ Follow-ups resume the same session (`--resume <chat>`). In Manual and Accept edi
 
 **"Credit balance too low".** The credits aren't claimed yet, or the key comes from a different Console organization than the one your plan's credits go to.
 
+**"Your API key doesn't work any more".** Keys stop working on the expiry date picked when they were made, or when someone deletes them in the Console. (Anthropic emails you a few days before, for keys that last 3 days or more.) Make a new key the same way as in [Get started](#get-started), click the key button at the top right, and paste it. Your chats stay.
+
 **Which folders can I pick? My folder isn't in the list.** The Folder menu shows every folder you've opened Claude Code in and said yes to *"Do you trust the files in this folder?"*, plus your home folder. The most recently used come first. It's Claude Code's own list (in `~/.claude.json`), read again each time the page loads. To add a folder, open a terminal in it, run `claude` once, say yes, then reload the page. Folders you said no to, and folders that were deleted or moved, don't show.
 
 *Why only those?* The app runs Claude Code's headless mode, which never asks that question. It applies a folder's own settings, including hooks and MCP servers, straight away. So the app only offers folders you've already approved. A chat stays in the folder it started in; start a new chat to use another.
@@ -150,7 +155,7 @@ Put one key in it, on one line. The app reads the file again for every message, 
 - **Linux:** `rm -rf ~/.local/share/api-credit-code`
 - **Windows**, in PowerShell: `Remove-Item -Recurse -Force "$env:LOCALAPPDATA\api-credit-code"` (the Windows installer offers to do this for you)
 
-To stop the key working anywhere, also delete it in the Console: [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys).
+To stop the key working anywhere, also delete it in the Console: [platform.claude.com/keys/api-keys](https://platform.claude.com/keys/api-keys).
 
 **What the one-liners installed besides the app.** If you had no Python, the Windows one-liner installed Python 3.13: remove it in Settings → Apps if nothing else uses it. If you had no uv, the macOS/Linux one-liner installed uv ([Astral's Python installer](https://docs.astral.sh/uv)), which says *"Installing uv"* when it runs. If nothing else uses it, remove it (after step 2) with [uv's own steps](https://docs.astral.sh/uv/getting-started/installation/#uninstallation):
 
