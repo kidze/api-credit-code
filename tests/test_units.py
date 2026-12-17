@@ -216,6 +216,14 @@ class Events(unittest.TestCase):
         self.assertIn("Plan", bot["notice"])  # it ran in another mode than the one asked for
         self.assertNotIn("warn", bot)
 
+    def test_expired_key_says_what_to_do(self):
+        bot = self.bot()  # what Claude Code reports for a key that expired, was deleted, or never worked
+        self.feed(bot, {"type": "result", "subtype": "success", "is_error": True,
+                        "result": "Invalid API key · Fix external API key", "total_cost_usd": 0})
+        self.assertEqual(bot["status"], "error")
+        self.assertIn("expired or was deleted", bot["error"])
+        self.assertIn("key button", bot["error"])
+
     def test_manual_is_default(self):
         bot = self.bot("default")
         self.feed(bot, {"type": "system", "subtype": "init", "permissionMode": "manual",
