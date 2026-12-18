@@ -540,6 +540,14 @@
       updateToBottom();
       return;
     }
+    // When this page already watches the answer coming in, show the copy its live events go into. Sending a message
+    // and catching up with the change it caused both fetch the chat; whichever fetch lands last is rendered, and its
+    // copy would never get the live events, so the answer looked stuck on "Thinking…" until a reload.
+    const watching = live.get(chat.id);
+    const end = chat.messages.length - 1;
+    if (watching && chat.messages[end].role === "bot" && chat.messages[end].status === "running") {
+      chat.messages[end] = watching.bot;
+    }
     const lastBot = [...chat.messages].reverse().find((m) => m.role === "bot");
     for (const m of chat.messages) {
       const n = node("div", "msg " + m.role);
